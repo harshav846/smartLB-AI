@@ -53,7 +53,6 @@ class TransparentProxyControllerTest {
     void setUp() {
         orgId = UUID.randomUUID();
         instance = ApplicationInstance.builder()
-                .id(UUID.randomUUID())
                 .organizationId(orgId)
                 .name("backend-srv-1")
                 .host("localhost")
@@ -64,6 +63,7 @@ class TransparentProxyControllerTest {
                 .currentConnections(0)
                 .weight(1)
                 .build();
+        instance.setId(UUID.randomUUID());
 
         ReflectionTestUtils.setField(controller, "defaultAlgorithm", "ROUND_ROBIN");
     }
