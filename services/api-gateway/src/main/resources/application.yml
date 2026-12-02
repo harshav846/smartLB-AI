@@ -67,7 +67,7 @@ spring:
 
 security:
   jwt:
-    secret: ${JWT_SECRET:dGhpc2lzYWZha2VzZWNyZXRrZXlmb3J0ZXN0aW5ncHVycG9zZXNvbmx5c21hcnRsYmFpMTIzNA==}
+    secret: ${JWT_SECRET}
 
 gateway:
   rate-limiting:

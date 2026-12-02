@@ -25,7 +25,7 @@ public class NotificationController {
     private final NotificationService notificationService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SYSTEM')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<NotificationDto>> createNotification(
             @Valid @RequestBody NotificationRequest request) {
         NotificationDto created = notificationService.createNotification(request);

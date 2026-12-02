@@ -7,6 +7,12 @@ services:
     container_name: smartlb-postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-smartlb_root} -d $${POSTGRES_DB:-smartlb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     networks:
       - smartlb-net
 
@@ -15,9 +21,9 @@ services:
     build:
       context: ./services/api-gateway
       dockerfile: Dockerfile
-    container_name: smartlb-api-gateway
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - smartlb-net
 
@@ -28,7 +34,8 @@ services:
       dockerfile: Dockerfile
     container_name: smartlb-auth-service
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - smartlb-net
 
@@ -39,7 +46,8 @@ services:
       dockerfile: Dockerfile
     container_name: smartlb-customer-service
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - smartlb-net
 
@@ -50,7 +58,8 @@ services:
       dockerfile: Dockerfile
     container_name: smartlb-admin-service
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - smartlb-net
 
@@ -59,10 +68,11 @@ services:
     build:
       context: ./services/loadbalancer-service
       dockerfile: Dockerfile
-    container_name: smartlb-loadbalancer-service
     depends_on:
-      - database
-      - ai-service
+      database:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
     networks:
       - smartlb-net
 
@@ -73,7 +83,8 @@ services:
       dockerfile: Dockerfile
     container_name: smartlb-monitoring-service
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - smartlb-net
 
@@ -84,7 +95,8 @@ services:
       dockerfile: Dockerfile
     container_name: smartlb-autoscaling-service
     depends_on:
-      - database
+      database:
+        condition: service_healthy
     networks:
       - smartlb-net
 

@@ -2,33 +2,27 @@ package com.smartlb.adminservice.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "notifications")
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@EqualsAndHashCode(callSuper = false)
-public class Notification {
+@EqualsAndHashCode(callSuper = true)
+public class Notification extends BaseEntity {
 
-    @Id
-    @GeneratedValue(generator = "UUID")
-    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
-    @Column(name = "id", updatable = false, nullable = false)
-    private UUID id;
-
-    @Column(name = "organization_id")
+    @Column(name = "organization_id", nullable = false)
     private UUID organizationId;
 
     @Column(name = "user_id")
     private UUID userId;
 
-    @Column(name = "notification_type", nullable = false)
+    @Column(name = "notification_type", nullable = false, length = 50)
     private String notificationType;
 
     @Column(name = "title", nullable = false)
@@ -37,22 +31,30 @@ public class Notification {
     @Column(name = "message", nullable = false, columnDefinition = "TEXT")
     private String message;
 
-    @Column(name = "severity")
+    @Column(name = "severity", nullable = false, length = 20)
     @Builder.Default
     private String severity = "INFO";
 
-    @Column(name = "is_read")
+    @Column(name = "status", nullable = false, length = 20)
     @Builder.Default
-    private boolean isRead = false;
+    private String status = "UNREAD";
 
     @Column(name = "read_at")
-    private LocalDateTime readAt;
+    private Instant readAt;
 
-    @Column(name = "created_at", updatable = false)
-    private LocalDateTime createdAt;
+    public boolean isRead() {
+        return "READ".equalsIgnoreCase(this.status);
+    }
 
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
+    public void setRead(boolean read) {
+        this.status = read ? "READ" : "UNREAD";
+    }
+
+    public static class NotificationBuilder {
+        public NotificationBuilder isRead(boolean read) {
+            this.status$value = read ? "READ" : "UNREAD";
+            this.status$set = true;
+            return this;
+        }
     }
 }

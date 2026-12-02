@@ -25,18 +25,18 @@ public class AuditLogServiceImpl implements AuditLogService {
     @Transactional
     public AuditLogDto createAuditLog(CreateAuditLogRequest request) {
         AuditLog auditLog = AuditLog.builder()
-                .actorUserId(request.getUserId())
+                .actorUserId(request.getActorUserId())
                 .organizationId(request.getOrganizationId())
                 .action(request.getAction())
-                .entityType(request.getResourceType())
-                .entityId(request.getResourceId() != null ? UUID.fromString(request.getResourceId()) : null)
+                .entityType(request.getEntityType())
+                .entityId(request.getEntityId())
                 .ipAddress(request.getIpAddress())
-                .success(true)
-                .metadata(request.getDetails())
+                .success(request.getSuccess() != null ? request.getSuccess() : true)
+                .metadata(request.getMetadata())
                 .build();
 
         AuditLog saved = auditLogRepository.save(auditLog);
-        log.info("Audit log created: action={}, entityType={}", request.getAction(), request.getResourceType());
+        log.info("Audit log created: action={}, entityType={}", request.getAction(), request.getEntityType());
         return mapToDto(saved);
     }
 

@@ -5,10 +5,10 @@ spring:
   application:
     name: loadbalancer-service
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/smartlb}
+    url: ${DATABASE_URL}
     driver-class-name: org.postgresql.Driver
-    username: ${DATABASE_USERNAME:postgres}
-    password: ${DATABASE_PASSWORD:postgres}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: update
@@ -20,7 +20,7 @@ spring:
 # JJWT settings (Access / Refresh tokens with configurable expiration times and HS256 signing)
 security:
   jwt:
-    secret: ${JWT_SECRET:dGhpc2lzYWZha2VzZWNyZXRrZXlmb3J0ZXN0aW5ncHVycG9zZXNvbmx5c21hcnRsYmFpMTIzNA==}
+    secret: ${JWT_SECRET}
     access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:3600000}
     refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
     signing-algorithm: HS256

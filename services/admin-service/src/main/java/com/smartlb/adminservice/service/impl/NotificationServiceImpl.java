@@ -12,7 +12,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,7 +62,7 @@ public class NotificationServiceImpl implements NotificationService {
         Notification notification = notificationRepository.findById(notificationId)
                 .orElseThrow(() -> new RuntimeException("Notification not found: " + notificationId));
         notification.setRead(true);
-        notification.setReadAt(LocalDateTime.now());
+        notification.setReadAt(Instant.now());
         return mapToDto(notificationRepository.save(notification));
     }
 
@@ -68,7 +70,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Transactional
     public void markAllAsRead(UUID userId) {
         List<Notification> unread = notificationRepository.findByUserIdAndIsReadFalse(userId);
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
         unread.forEach(n -> {
             n.setRead(true);
             n.setReadAt(now);
@@ -90,10 +92,10 @@ public class NotificationServiceImpl implements NotificationService {
                 .message(n.getMessage())
                 .severity(n.getSeverity())
                 .isRead(n.isRead())
-                .readAt(n.getReadAt())
+                .readAt(n.getReadAt() != null ? LocalDateTime.ofInstant(n.getReadAt(), ZoneOffset.UTC) : null)
                 .organizationId(n.getOrganizationId())
                 .userId(n.getUserId())
-                .createdAt(n.getCreatedAt())
+                .createdAt(n.getCreatedAt() != null ? LocalDateTime.ofInstant(n.getCreatedAt(), ZoneOffset.UTC) : null)
                 .build();
     }
 }

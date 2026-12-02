@@ -222,7 +222,7 @@ CREATE TABLE backend_servers (
         REFERENCES users(id) ON DELETE SET NULL,
     CONSTRAINT chk_backend_servers_protocol CHECK (protocol IN ('HTTP', 'HTTPS')),
     CONSTRAINT chk_backend_servers_health CHECK (health_status IN ('HEALTHY', 'UNHEALTHY', 'DEGRADED')),
-    CONSTRAINT chk_backend_servers_status CHECK (server_status IN ('ONLINE', 'OFFLINE', 'MAINTENANCE')),
+    CONSTRAINT chk_backend_servers_status CHECK (server_status IN ('ONLINE', 'OFFLINE', 'MAINTENANCE', 'DRAINING')),
     CONSTRAINT chk_backend_servers_port CHECK (port > 0 AND port <= 65535),
     CONSTRAINT chk_backend_servers_weight CHECK (weight > 0),
     CONSTRAINT chk_backend_servers_priority CHECK (priority >= 0)
@@ -722,4 +722,5 @@ INSERT INTO roles (id, name, description) VALUES
     (gen_random_uuid(), 'SUPER_ADMIN', 'Platform-level administrator with full access to all organizations.'),
     (gen_random_uuid(), 'ORG_ADMIN', 'Organization-level administrator with full access to their own organization resources.'),
     (gen_random_uuid(), 'OPERATOR', 'Operations operator authorized to configure load balancers, scale policies, and view metrics.'),
-    (gen_random_uuid(), 'VIEWER', 'ReadOnly portal user who can only view load balancer setup, status reports, and monitoring metrics.');
+    (gen_random_uuid(), 'VIEWER', 'ReadOnly portal user who can only view load balancer setup, status reports, and monitoring metrics.')
+ON CONFLICT (name) DO NOTHING;

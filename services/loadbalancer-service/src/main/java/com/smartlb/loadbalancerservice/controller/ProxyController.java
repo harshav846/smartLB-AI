@@ -51,7 +51,7 @@ public class ProxyController {
      * @return upstream response wrapped in {@link ProxyResponse}
      */
     @PostMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR')")
     public ResponseEntity<ProxyResponse> proxy(
             @AuthenticationPrincipal UserPrincipal principal,
             @Valid @RequestBody ProxyRequest request,
@@ -100,7 +100,7 @@ public class ProxyController {
      * @return ApiResponse wrapping the selected instance details
      */
     @GetMapping("/select")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR', 'VIEWER')")
     public ResponseEntity<ApiResponse<Map<String, Object>>> selectInstance(
             @AuthenticationPrincipal UserPrincipal principal,
             @RequestParam(required = false) String algorithm,

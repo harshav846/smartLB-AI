@@ -24,7 +24,7 @@ public class AuditLogController {
     private final AuditLogService auditLogService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SYSTEM')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<AuditLogDto>> createAuditLog(@Valid @RequestBody CreateAuditLogRequest request) {
         AuditLogDto created = auditLogService.createAuditLog(request);
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -32,7 +32,7 @@ public class AuditLogController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Page<AuditLogDto>>> getAuditLogs(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
@@ -42,7 +42,7 @@ public class AuditLogController {
     }
 
     @GetMapping("/organization/{organizationId}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Page<AuditLogDto>>> getByOrganization(
             @PathVariable UUID organizationId,
             @RequestParam(defaultValue = "0") int page,
@@ -53,7 +53,7 @@ public class AuditLogController {
     }
 
     @GetMapping("/user/{userId}")
-    @PreAuthorize("hasRole('ADMIN') or #userId == authentication.principal.id")
+    @PreAuthorize("hasRole('SUPER_ADMIN') or #userId == authentication.principal.userId")
     public ResponseEntity<ApiResponse<Page<AuditLogDto>>> getByUser(
             @PathVariable UUID userId,
             @RequestParam(defaultValue = "0") int page,

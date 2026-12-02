@@ -25,7 +25,7 @@ public class OrganizationController {
     private final OrganizationService organizationService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<OrganizationDto>> createOrganization(
             @Valid @RequestBody CreateOrganizationRequest request) {
         OrganizationDto created = organizationService.createOrganization(request);
@@ -34,7 +34,7 @@ public class OrganizationController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Page<OrganizationDto>>> getAllOrganizations(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
@@ -44,14 +44,14 @@ public class OrganizationController {
     }
 
     @GetMapping("/active")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SYSTEM')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<List<OrganizationDto>>> getActiveOrganizations() {
         List<OrganizationDto> orgs = organizationService.getActiveOrganizations();
         return ResponseEntity.ok(ApiResponse.success(orgs, "Active organizations retrieved"));
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<OrganizationDto>> getById(@PathVariable UUID id) {
         OrganizationDto org = organizationService.getOrganizationById(id);
         return ResponseEntity.ok(ApiResponse.success(org, "Organization retrieved"));
@@ -64,7 +64,7 @@ public class OrganizationController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<OrganizationDto>> updateOrganization(
             @PathVariable UUID id,
             @Valid @RequestBody CreateOrganizationRequest request) {
@@ -73,14 +73,14 @@ public class OrganizationController {
     }
 
     @PatchMapping("/{id}/deactivate")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Void>> deactivate(@PathVariable UUID id) {
         organizationService.deactivateOrganization(id);
         return ResponseEntity.ok(ApiResponse.success(null, "Organization deactivated"));
     }
 
     @PatchMapping("/{id}/activate")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Void>> activate(@PathVariable UUID id) {
         organizationService.activateOrganization(id);
         return ResponseEntity.ok(ApiResponse.success(null, "Organization activated"));

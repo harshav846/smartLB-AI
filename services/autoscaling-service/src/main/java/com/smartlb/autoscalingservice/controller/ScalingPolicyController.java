@@ -23,7 +23,7 @@ public class ScalingPolicyController {
     private final ScalingPolicyService scalingPolicyService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN') or hasRole('OPERATOR')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR')")
     public ResponseEntity<ApiResponse<ScalingPolicyDto>> createPolicy(
             @Valid @RequestBody CreateScalingPolicyRequest request) {
         ScalingPolicyDto created = scalingPolicyService.createPolicy(request);
@@ -63,7 +63,7 @@ public class ScalingPolicyController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('OPERATOR')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR')")
     public ResponseEntity<ApiResponse<ScalingPolicyDto>> updatePolicy(
             @PathVariable UUID id,
             @Valid @RequestBody CreateScalingPolicyRequest request) {
@@ -71,21 +71,21 @@ public class ScalingPolicyController {
     }
 
     @PatchMapping("/{id}/enable")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('OPERATOR')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR')")
     public ResponseEntity<ApiResponse<Void>> enable(@PathVariable UUID id) {
         scalingPolicyService.enablePolicy(id);
         return ResponseEntity.ok(ApiResponse.success(null, "Policy enabled"));
     }
 
     @PatchMapping("/{id}/disable")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('OPERATOR')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR')")
     public ResponseEntity<ApiResponse<Void>> disable(@PathVariable UUID id) {
         scalingPolicyService.disablePolicy(id);
         return ResponseEntity.ok(ApiResponse.success(null, "Policy disabled"));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ORG_ADMIN')")
     public ResponseEntity<ApiResponse<Void>> deletePolicy(@PathVariable UUID id) {
         scalingPolicyService.deletePolicy(id);
         return ResponseEntity.ok(ApiResponse.success(null, "Policy deleted"));
